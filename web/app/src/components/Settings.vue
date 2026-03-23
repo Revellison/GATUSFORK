@@ -31,23 +31,6 @@
         </div>
       </button>
 
-      <!-- Divider -->
-      <div class="h-5 w-px bg-border/50" />
-
-      <!-- Theme Toggle -->
-      <button
-        @click="toggleDarkMode"
-        :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'"
-        class="p-1.5 rounded-full hover:bg-accent transition-colors group relative"
-      >
-        <Sun v-if="darkMode" class="h-3.5 w-3.5 transition-all" />
-        <Moon v-else class="h-3.5 w-3.5 transition-all" />
-        
-        <!-- Tooltip -->
-        <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-popover text-popover-foreground text-xs rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
-          {{ darkMode ? 'Light mode' : 'Dark mode' }}
-        </div>
-      </button>
     </div>
   </div>
 </template>
@@ -55,7 +38,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { Sun, Moon, RefreshCw } from 'lucide-vue-next'
+import { RefreshCw } from 'lucide-vue-next'
 
 const emit = defineEmits(['refreshData'])
 
@@ -69,18 +52,11 @@ const REFRESH_INTERVALS = [
   { value: '600', label: '10m' }
 ]
 const DEFAULT_REFRESH_INTERVAL = '300'
-const THEME_COOKIE_NAME = 'theme'
-const THEME_COOKIE_MAX_AGE = 31536000 // 1 year
 const STORAGE_KEYS = {
   REFRESH_INTERVAL: 'gatus:refresh-interval'
 }
 
 // Helper functions
-function wantsDarkMode() {
-  const themeFromCookie = document.cookie.match(new RegExp(`${THEME_COOKIE_NAME}=(dark|light);?`))?.[1]
-  return themeFromCookie === 'dark' || (!themeFromCookie && (window.matchMedia('(prefers-color-scheme: dark)').matches || document.documentElement.classList.contains("dark")))
-}
-
 function getStoredRefreshInterval() {
   const stored = localStorage.getItem(STORAGE_KEYS.REFRESH_INTERVAL)
   const parsedValue = stored && parseInt(stored)
@@ -90,7 +66,6 @@ function getStoredRefreshInterval() {
 
 // State
 const refreshIntervalValue = ref(getStoredRefreshInterval())
-const darkMode = ref(wantsDarkMode())
 const showRefreshMenu = ref(false)
 let refreshIntervalHandler = null
 
@@ -129,26 +104,10 @@ const handleClickOutside = (event) => {
   }
 }
 
-const setThemeCookie = (theme) => {
-  document.cookie = `${THEME_COOKIE_NAME}=${theme}; path=/; max-age=${THEME_COOKIE_MAX_AGE}; samesite=strict`
-}
-
-const toggleDarkMode = () => {
-  const newTheme = wantsDarkMode() ? 'light' : 'dark'
-  setThemeCookie(newTheme)
-  applyTheme()
-}
-
-const applyTheme = () => {
-  const isDark = wantsDarkMode()
-  darkMode.value = isDark
-  document.documentElement.classList.toggle('dark', isDark)
-}
-
 // Lifecycle
 onMounted(() => {
   setRefreshInterval(refreshIntervalValue.value)
-  applyTheme()
+  document.documentElement.classList.add('dark')
   document.addEventListener('click', handleClickOutside)
 })
 

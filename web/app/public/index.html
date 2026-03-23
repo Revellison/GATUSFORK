@@ -4,16 +4,7 @@
     <meta charset="utf-8" />
     <script type="text/javascript">
       window.config = {logo: "{{ .UI.Logo }}", header: "{{ .UI.Header }}", dashboardHeading: "{{ .UI.DashboardHeading }}", dashboardSubheading: "{{ .UI.DashboardSubheading }}", link: "{{ .UI.Link }}", buttons: [], maximumNumberOfResults: "{{ .UI.MaximumNumberOfResults }}", defaultSortBy: "{{ .UI.DefaultSortBy }}", defaultFilterBy: "{{ .UI.DefaultFilterBy }}"};{{- range .UI.Buttons}}window.config.buttons.push({name:"{{ .Name }}",link:"{{ .Link }}"});{{end}}
-      // Initialize theme immediately to prevent flash
-      (function() {
-        const themeFromCookie = document.cookie.match(/theme=(dark|light);?/)?.[1];
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (themeFromCookie === 'dark' || (!themeFromCookie && prefersDark)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      })();
+      document.documentElement.classList.add('dark');
     </script>
     <title>{{ .UI.Title }}</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -28,7 +19,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="{{ .UI.Title }}" />
     <meta name="application-name" content="{{ .UI.Title }}" />
-    <meta name="theme-color" content="#f7f9fb" />
+    <meta name="theme-color" content="#000000" />
   </head>
   <body>
     <noscript><strong>Enable JavaScript to view this page.</strong></noscript>

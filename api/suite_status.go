@@ -29,6 +29,7 @@ func SuiteStatuses(cfg *config.Config) fiber.Handler {
 				}
 			}
 		}
+		suiteStatuses = sanitizeSuiteStatuses(suiteStatuses)
 		return c.Status(fiber.StatusOK).JSON(suiteStatuses)
 	}
 }
@@ -54,6 +55,7 @@ func SuiteStatus(cfg *config.Config) fiber.Handler {
 				})
 			}
 		}
+		status = sanitizeSuiteStatus(status)
 		return c.Status(fiber.StatusOK).JSON(status)
 	}
 }

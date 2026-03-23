@@ -77,7 +77,7 @@
               <!-- Suites Section -->
               <div v-if="items.suites.length > 0" class="mb-4">
                 <h3 class="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Suites</h3>
-                <div class="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="nodes-grid grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   <SuiteCard
                     v-for="suite in items.suites"
                     :key="suite.key"
@@ -91,7 +91,7 @@
               <!-- Endpoints Section -->
               <div v-if="items.endpoints.length > 0">
                 <h3 v-if="items.suites.length > 0" class="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Endpoints</h3>
-                <div class="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="nodes-grid grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   <EndpointCard
                     v-for="endpoint in items.endpoints"
                     :key="endpoint.key"
@@ -111,7 +111,7 @@
           <!-- Suites Section -->
           <div v-if="filteredSuites.length > 0" class="mb-6">
             <h2 class="text-lg font-semibold text-foreground mb-3">Suites</h2>
-            <div class="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="nodes-grid grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               <SuiteCard
                 v-for="suite in paginatedSuites"
                 :key="suite.key"
@@ -125,7 +125,7 @@
           <!-- Endpoints Section -->
           <div v-if="filteredEndpoints.length > 0">
             <h2 v-if="filteredSuites.length > 0" class="text-lg font-semibold text-foreground mb-3">Endpoints</h2>
-            <div class="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="nodes-grid grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               <EndpointCard
                 v-for="endpoint in paginatedEndpoints"
                 :key="endpoint.key"
